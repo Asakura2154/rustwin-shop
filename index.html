@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RustWin 2.0</title>
+  <script>
+    (function () {
+      if (window.opener && !window.opener.closed) {
+        try {
+          window.opener.location.replace("/#shop");
+          window.opener.focus();
+          window.close();
+        } catch (e) {}
+      }
+    })();
+  </script>
+  <meta name="description" content="Магазин сервера RustWin 2.0: привилегии, предметы и услуги для X20-X50 и x1000000.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/privileges.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top__inner">
+      <a class="brand" href="#shop">
+        <span class="brand__mark">RW</span>
+        <span class="brand__name">RustWin 2.0</span>
+      </a>
+      <nav class="nav" aria-label="Меню">
+        <a id="link-support" href="https://discord.gg/R9JxPhKs4E" target="_blank" rel="noopener">Поддержка</a>
+        <a id="link-tg" href="https://t.me/+BMEERjD8E-5lMjE6" target="_blank" rel="noopener">Telegram</a>
+        <a id="link-vk" href="https://vk.com/rustwins" target="_blank" rel="noopener">ВКонтакте</a>
+        <button type="button" id="open-refund">Условия возврата</button>
+      </nav>
+      <div class="top__actions">
+        <button class="site-link" id="copy-link" type="button" title="Скопировать ссылку магазина">
+          <span>asakura2154.github.io/rustwin-shop/#shop</span>
+        </button>
+        <button class="balance-tab" id="open-balance" type="button">
+          <span class="balance-tab__kicker">Баланс</span>
+          <strong id="balance-value">Пополнить</strong>
+        </button>
+        <button class="promo-btn" id="open-promo" type="button">Промокод</button>
+        <button class="icon-btn" id="open-cart" type="button" aria-label="Корзина">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 6 5 3H2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="20" r="1.4" fill="currentColor"/><circle cx="18" cy="20" r="1.4" fill="currentColor"/></svg>
+          <span class="count" id="cart-count">0</span>
+        </button>
+        <a class="steam" id="steam-login" href="https://rustwin20.gamestores.app/api/v1/player.login?login">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-10 9.3l5.2 2.1a2.8 2.8 0 0 1 1.6-.4l2.4-3.4A3.4 3.4 0 1 1 16.6 12l-3.5 2.5a2.9 2.9 0 0 1 0 .5 2.8 2.8 0 1 1-2.7-2.8l2.3-3.3a3.4 3.4 0 0 1-.4-1.6A3.4 3.4 0 0 1 16 4.4 10 10 0 0 0 12 2zm-1.2 14.2 2.4 1a2.8 2.8 0 0 1-2.4-1zm5.6-8.4a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2zM8.2 17.4a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/></svg>
+          <span id="steam-label">Войти через Steam</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="banner" aria-roledescription="карусель">
+      <button class="banner__arrow" id="slide-prev" type="button" aria-label="Предыдущий слайд">‹</button>
+      <div class="banner__view">
+        <div class="banner__track" id="slides">
+          <article class="slide slide--bonus">
+            <p class="slide__kicker">RustWin 2.0</p>
+            <h1>Бонусы при пополнении</h1>
+            <ul class="bonus-list">
+              <li><span>от 100 ₽</span><b>+20 ₽</b></li>
+              <li><span>от 200 ₽</span><b>+50 ₽</b></li>
+              <li><span>от 500 ₽</span><b>+150 ₽</b></li>
+              <li><span>от 1000 ₽</span><b>+500 ₽</b></li>
+            </ul>
+          </article>
+          <article class="slide slide--priv">
+            <p class="slide__kicker">RustWin 2.0</p>
+            <h1>Привилегии сервера</h1>
+            <p class="slide__text">DOMINANT, GHOST и RAID уже в каталоге. Выбери сервер слева и забери набор на X20–X50 или x1000000.</p>
+          </article>
+          <article class="slide slide--social">
+            <p class="slide__kicker">RustWin 2.0</p>
+            <h1>Ждём в Discord и Telegram</h1>
+            <p class="slide__text">Промокоды на скидки раздают каждый вайп. Новости, тимейты и помощь — в сообществах RustWin 2.0.</p>
+          </article>
+        </div>
+      </div>
+      <button class="banner__arrow" id="slide-next" type="button" aria-label="Следующий слайд">›</button>
+      <div class="dots" id="dots"></div>
+    </section>
+
+    <section class="layout" id="shop">
+      <aside class="servers" id="server-list" aria-label="Серверы"></aside>
+      <div class="catalog">
+        <div class="tabs" id="server-tabs" role="tablist"></div>
+        <div class="toolbar">
+          <div class="cats" id="cats"></div>
+          <label class="search">
+            <span class="sr">Поиск</span>
+            <input id="search" type="search" placeholder="Название товара" autocomplete="off">
+          </label>
+        </div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>
+        <strong>RustWin 2.0</strong>
+        <p>Магазин серверов X20–X50 и x1000000. Вход через Steam и покупка проходят в этом магазине.</p>
+      </div>
+      <nav>
+        <button type="button" id="open-terms">Пользовательское соглашение</button>
+        <button type="button" id="open-privacy">Политика конфиденциальности</button>
+        <a id="link-official" href="#shop">Магазин</a>
+      </nav>
+    </div>
+  </footer>
+
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__panel" role="dialog" aria-labelledby="cart-title">
+      <header class="drawer__head">
+        <h2 id="cart-title">Корзина</h2>
+        <button type="button" id="close-cart" aria-label="Закрыть">×</button>
+      </header>
+      <div class="drawer__body" id="cart-body"></div>
+      <footer class="drawer__foot">
+        <div class="total"><span>Итого</span><strong id="cart-total">0 ₽</strong></div>
+        <p class="fine">Покупка списывает баланс этого магазина и кладёт товар в игровую корзину. Забери его командой /store. Если баланса не хватит, откроется пополнение.</p>
+        <button class="pay" id="pay" type="button">Оплатить</button>
+      </footer>
+    </div>
+  </aside>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal__card" id="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal__close" id="modal-close" type="button" aria-label="Закрыть">×</button>
+      <div class="modal__top">
+        <img id="modal-img" alt="">
+        <div class="modal__buy">
+          <p class="slide__kicker" id="modal-server"></p>
+          <h2 id="modal-title"></h2>
+          <div class="modal__price" id="modal-price"></div>
+          <button class="add add--wide" id="modal-add" type="button">В корзину</button>
+        </div>
+      </div>
+      <div id="modal-about"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="legal" hidden>
+    <div class="modal__card modal__card--text" role="dialog" aria-modal="true" aria-labelledby="legal-title">
+      <button class="modal__close" id="legal-close" type="button" aria-label="Закрыть">×</button>
+      <h2 id="legal-title"></h2>
+      <div id="legal-body"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="balance" hidden>
+    <div class="modal__card modal__card--text" role="dialog" aria-modal="true" aria-labelledby="balance-title">
+      <button class="modal__close" id="balance-close" type="button" aria-label="Закрыть">×</button>
+      <p class="slide__kicker">Баланс</p>
+      <h2 id="balance-title">Пополнение</h2>
+      <p class="balance-now" id="balance-now">Войди через Steam, чтобы увидеть баланс и пополнить его.</p>
+      <div class="balance-presets" id="balance-presets">
+        <button type="button" data-amount="100">100 ₽<small>+20 ₽</small></button>
+        <button type="button" data-amount="200">200 ₽<small>+50 ₽</small></button>
+        <button type="button" data-amount="500">500 ₽<small>+150 ₽</small></button>
+        <button type="button" data-amount="1000">1000 ₽<small>+500 ₽</small></button>
+      </div>
+      <form class="promo-form" id="balance-form">
+        <input id="balance-input" name="amount" type="number" min="1" step="1" inputmode="numeric" placeholder="Своя сумма, ₽" value="100">
+        <button class="add" id="balance-submit" type="submit">Пополнить</button>
+      </form>
+      <p class="promo-msg" id="balance-bonus">от 100 ₽ бонус +20 ₽</p>
+    </div>
+  </div>
+
+  <div class="modal" id="promo" hidden>
+    <div class="modal__card modal__card--text" role="dialog" aria-modal="true" aria-labelledby="promo-title">
+      <button class="modal__close" id="promo-close" type="button" aria-label="Закрыть">×</button>
+      <h2 id="promo-title">Промокод</h2>
+      <p class="legal-copy">Код применяется к аккаунту RustWin 2.0. Сначала войди через Steam, затем введи промокод.</p>
+      <form class="promo-form" id="promo-form">
+        <input id="promo-input" name="promocode" type="text" placeholder="Введи промокод" autocomplete="off" maxlength="64">
+        <button class="add" type="submit">Активировать</button>
+      </form>
+      <p class="promo-msg" id="promo-msg"></p>
+      <p class="promo-profile" id="promo-profile">Промокод применяется к аккаунту, под которым ты вошёл через Steam.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/public.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/privileges.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
