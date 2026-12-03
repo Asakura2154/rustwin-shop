@@ -1,0 +1,565 @@
+.privilege-view {
+  --title-color: #ffffff;
+  --description-color: #f3f3f7;
+  --accent-color-800: #ff4d4d;
+  color: #f3f3f7;
+}
+/* Обёртка описания и китов — один корневой блок */
+.product-description-wrapper {
+    display: block;
+    width: 100%;
+    overflow: visible;
+}
+
+/* Блок метаболизма: плитки HP/жажда/калории + текстовые панели */
+.metabolism-section {
+    margin-bottom: 8px;
+    max-width: 780px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.metabolism-tiles {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+.metabolism-tile {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+.metabolism-tile__img {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.metabolism-tile__img img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+}
+.metabolism-tile__bar {
+    flex: 1;
+    min-width: 0;
+    height: 20px;
+    background: rgba(80, 80, 80, 0.8);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+}
+.metabolism-tile__value {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    color: #e00;
+    font-size: 12px;
+    font-weight: 600;
+    pointer-events: none;
+    z-index: 1;
+    text-shadow: 0 0 1px #000, 0 1px 2px rgba(0,0,0,0.8);
+}
+.metabolism-tile__fill {
+    height: 100%;
+    min-width: 0;
+    border-radius: 4px;
+    transition: width 0.2s ease;
+}
+.metabolism-tile:nth-child(1) .metabolism-tile__fill {
+    background: linear-gradient(90deg, #2d7a2d, #3a9e3a);
+}
+.metabolism-tile:nth-child(2) .metabolism-tile__fill {
+    background: linear-gradient(90deg, #2d5a7a, #3a8eb8);
+}
+.metabolism-tile:nth-child(3) .metabolism-tile__fill {
+    background: linear-gradient(90deg, #b86a2d, #d88a3a);
+}
+.metabolism-text-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(5, auto);
+    gap: 4px 8px;
+    align-items: stretch;
+}
+.metabolism-text-panel {
+    min-height: 36px;
+    min-width: 0;
+    padding: 6px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.2);
+    font-size: 13px;
+    color: var(--description-color);
+    box-sizing: border-box;
+}
+.metabolism-text-panel .metabolism-text-panel__text {
+    flex: 1;
+    min-width: 0;
+}
+.metabolism-text-panel:not(:has(.metabolism-text-panel__icon)) .metabolism-text-panel__text {
+    display: block;
+}
+.metabolism-text-panel:has(.metabolism-text-panel__icon) {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.metabolism-text-panel__icon {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
+    flex-shrink: 0;
+    border-radius: 3px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.metabolism-text-panel__icon img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+}
+/* Верхний ряд: эффект заморозки + медленная заморозка/разморозка */
+.metabolism-text-panel--freeze {
+    position: relative;
+    overflow: hidden;
+}
+.metabolism-text-panel--freeze::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 4px;
+    pointer-events: none;
+    background: linear-gradient(135deg, rgba(200, 230, 255, 0.35), rgba(180, 220, 255, 0.2));
+    box-shadow: inset 0 0 20px rgba(200, 230, 255, 0.15);
+    animation: metabolism-freeze-thaw 4s ease-in-out infinite;
+}
+.metabolism-text-panel--freeze .metabolism-text-panel__text,
+.metabolism-text-panel--freeze > .metabolism-text-panel__text {
+    position: relative;
+    z-index: 1;
+}
+@keyframes metabolism-freeze-thaw {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.85; }
+}
+/* Второй ряд: зелёная дымка (радиация) */
+.metabolism-text-panel--radiation {
+    position: relative;
+    overflow: hidden;
+}
+.metabolism-text-panel--radiation::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 4px;
+    pointer-events: none;
+    background: linear-gradient(135deg, rgba(80, 180, 80, 0.25), rgba(60, 140, 60, 0.15));
+    box-shadow: inset 0 0 18px rgba(100, 200, 100, 0.12);
+}
+.metabolism-text-panel--radiation .metabolism-text-panel__text,
+.metabolism-text-panel--radiation > .metabolism-text-panel__text {
+    position: relative;
+    z-index: 1;
+}
+/* Третий и четвёртый ряд: жёлтая дымка (иконка только у левых слотов) */
+.metabolism-text-panel--yellow {
+    position: relative;
+    overflow: hidden;
+}
+.metabolism-text-panel--yellow::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 4px;
+    pointer-events: none;
+    background: linear-gradient(135deg, rgba(220, 200, 80, 0.28), rgba(200, 180, 60, 0.15));
+    box-shadow: inset 0 0 18px rgba(220, 200, 60, 0.12);
+}
+.metabolism-text-panel--yellow .metabolism-text-panel__text,
+.metabolism-text-panel--yellow > .metabolism-text-panel__text {
+    position: relative;
+    z-index: 1;
+}
+/* Ряд после радиации: красная дымка, иконка слева (I9MtOh) */
+.metabolism-text-panel--red {
+    position: relative;
+    overflow: hidden;
+}
+/* Капли крови: только у плитки с иконкой I9MtOh, стекают вниз к нижним плиткам */
+.metabolism-text-panel--red:has(.metabolism-text-panel__icon--red)::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 44px;
+    top: 0;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    background-image:
+        radial-gradient(ellipse 5px 12px at 50% 0%, rgba(80, 12, 12, 0.98) 0%, rgba(60, 8, 8, 0.7) 40%, transparent 70%),
+        radial-gradient(ellipse 4px 10px at 50% 0%, rgba(90, 15, 15, 0.95) 0%, transparent 65%),
+        radial-gradient(ellipse 6px 14px at 50% 0%, rgba(70, 10, 10, 0.96) 0%, rgba(50, 6, 6, 0.5) 45%, transparent 72%);
+    background-repeat: no-repeat;
+    background-size: 36% 30%, 28% 25%, 40% 32%;
+    background-position: 8% 0, 42% 0, 78% 0;
+    animation: blood-drip-down 2.2s ease-in-out infinite;
+}
+@keyframes blood-drip-down {
+    0% { transform: translateY(0); opacity: 0; }
+    8% { transform: translateY(0); opacity: 1; }
+    85% { transform: translateY(100%); opacity: 0.2; }
+    100% { transform: translateY(100%); opacity: 0; }
+}
+.metabolism-text-panel--red::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 4px;
+    pointer-events: none;
+    background: linear-gradient(135deg, rgba(220, 60, 60, 0.55), rgba(180, 40, 40, 0.4));
+    box-shadow: inset 0 0 28px rgba(200, 50, 50, 0.4), inset 0 0 12px rgba(160, 30, 30, 0.3);
+    border: 1px solid rgba(200, 80, 80, 0.35);
+}
+.metabolism-text-panel--red .metabolism-text-panel__text,
+.metabolism-text-panel--red > .metabolism-text-panel__text {
+    position: relative;
+    z-index: 1;
+}
+
+/* Описание товара: по центру, широкие поля под текст */
+.product-description {
+    margin-top: 16px;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 780px;
+    text-align: center;
+}
+.product-description__title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--title-color);
+    text-align: center;
+}
+.product-description__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+.product-description__row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 14px;
+    justify-content: center;
+    width: 100%;
+    max-width: 780px;
+}
+.product-description__img {
+    width: 90px;
+    height: 90px;
+    min-width: 90px;
+    max-width: 90px;
+    min-height: 90px;
+    max-height: 90px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.product-description__img img,
+.product-description img {
+    display: block;
+    width: 90px !important;
+    height: 90px !important;
+    max-width: 90px !important;
+    max-height: 90px !important;
+    object-fit: cover;
+}
+.product-description__field {
+    flex: 1 1 0;
+    min-width: 180px;
+    max-width: 280px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 6px;
+    padding: 10px 14px;
+    background: rgba(0, 0, 0, 0.2);
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--description-color);
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+.product-description__arrow {
+    flex-shrink: 0;
+    font-size: 18px;
+    color: var(--description-color);
+}
+
+/* Панель китов: в 1.5 раза крупнее, слоты 60×60px, Wear/Belt горизонтально, заметная перезарядка */
+.kits-panel {
+    margin-top: 36px;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 100%;
+    padding: 24px 0;
+}
+.kits-panel__title {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    color: var(--title-color);
+    text-align: center;
+}
+.kits-panel__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px;
+}
+.kit-card {
+    display: flex;
+    flex-direction: row;
+    gap: 18px;
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.25);
+}
+.kit-card__head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    flex-shrink: 0;
+}
+.kit-card__name {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--title-color);
+    text-align: center;
+}
+.kit-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.kit-card__main {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.kit-card__cooldown {
+    font-size: 16px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 6px;
+    background: rgba(255, 200, 80, 0.25);
+    border: 1px solid rgba(255, 220, 120, 0.5);
+    color: #ffd966;
+    align-self: flex-start;
+    box-shadow: 0 0 8px rgba(255, 200, 80, 0.2);
+}
+.kit-card__label {
+    font-size: 14px;
+    color: var(--description-color);
+    font-weight: 600;
+}
+.kit-card__main-slots {
+    display: grid;
+    grid-template-columns: repeat(6, 60px);
+    grid-template-rows: repeat(4, 60px);
+    gap: 6px;
+}
+.kit-card__wear,
+.kit-card__belt {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.kit-card__wear-slots,
+.kit-card__belt-slots {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.kit-slot {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    min-height: 60px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+.kit-slot img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 60px !important;
+    max-height: 60px !important;
+    object-fit: cover;
+    display: block;
+}
+.kit-slot__qty {
+    position: relative;
+    z-index: 1;
+    font-size: 11px;
+    line-height: 1.2;
+    color: #fff;
+    text-shadow: 0 0 2px #000, 0 1px 3px #000;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+/* Мобильные: всё влезает в экран, не вылезает за края */
+@media (max-width: 768px) {
+    .product-description {
+        max-width: 100%;
+        padding-left: 12px;
+        padding-right: 12px;
+        box-sizing: border-box;
+    }
+    .product-description__row {
+        max-width: 100%;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .product-description__img {
+        width: 64px;
+        height: 64px;
+        min-width: 64px;
+        max-width: 64px;
+        min-height: 64px;
+        max-height: 64px;
+    }
+    .product-description__img img,
+    .product-description img {
+        width: 64px !important;
+        height: 64px !important;
+        max-width: 64px !important;
+        max-height: 64px !important;
+    }
+    .product-description__field {
+        min-width: 0;
+        max-width: 100%;
+        flex: 1 1 120px;
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+    .kits-panel {
+        padding-left: 12px;
+        padding-right: 12px;
+        box-sizing: border-box;
+    }
+    .kits-panel__list {
+        gap: 16px;
+    }
+    .kit-card {
+        flex-direction: column;
+        padding: 12px;
+        gap: 12px;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+    .kit-card__main-slots {
+        grid-template-columns: repeat(6, 44px);
+        grid-template-rows: repeat(4, 44px);
+        gap: 4px;
+    }
+    .kit-slot {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+    }
+    .kit-slot img {
+        max-width: 44px !important;
+        max-height: 44px !important;
+    }
+    .kit-slot__qty {
+        font-size: 9px;
+        padding: 1px 3px;
+    }
+    .kit-card__cooldown {
+        font-size: 14px;
+        padding: 6px 10px;
+    }
+    .kit-card__name {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-description__img {
+        width: 56px;
+        height: 56px;
+        min-width: 56px;
+        max-width: 56px;
+        min-height: 56px;
+        max-height: 56px;
+    }
+    .product-description__img img,
+    .product-description img {
+        width: 56px !important;
+        height: 56px !important;
+        max-width: 56px !important;
+        max-height: 56px !important;
+    }
+    .kit-card__main-slots {
+        grid-template-columns: repeat(6, 36px);
+        grid-template-rows: repeat(4, 36px);
+        gap: 3px;
+    }
+    .kit-slot {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        min-height: 36px;
+    }
+    .kit-slot img {
+        max-width: 36px !important;
+        max-height: 36px !important;
+    }
+    .kit-slot__qty {
+        font-size: 8px;
+    }
+}
